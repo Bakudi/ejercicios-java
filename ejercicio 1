@@ -1,0 +1,60 @@
+/*La caja registradora
+
+Una tienda de ropa aplica descuentos distintos según el tipo de prenda: 
+las camisas tienen un 10% de descuento, los pantalones un 15%, y los zapatos un 5%. }
+Si el cliente compra más de 3 artículos en total, se aplica un 5% adicional sobre el precio ya descontado.
+El programa debe pedir al usuario cuántos artículos de cada tipo desea comprar y su precio unitario,
+ luego mostrar el subtotal por tipo, el total antes del descuento adicional, y el total final a pagar.
+
+Pistas para el análisis
+
+¿Qué datos necesitas pedirle al usuario? ¿Cuántas veces?
+¿Qué cálculos se repiten para cada tipo de prenda? Eso puede ser una función.
+¿Cómo decides si aplica el descuento adicional? ¿Qué estructura de control usarías?
+*/
+
+
+#include <iostream>
+using namespace std;
+
+int main(){
+
+ int camisas, pantalones, zapatos;
+ float descuentoCamisa = 0.10, descuentoPantalon = 0.15, descuentoZapato = 0.05;
+ float descuentoAdicional = 0.05;
+ float subtotalCamisa, subtotalPantalon, subtotalZapato;
+ float camisadescuento, pantalondescuento, zapatodescuento;
+ float totalAntesDescuentoAdicional, totalFinal;
+ float precioCamisa = 2000, precioPantalon = 3000, precioZapato = 5000;
+
+
+  cout<<"ingrese la cantidad de camisas que desea comprar: ";
+  cin>>camisas;
+  cout<<"ingrese la cantidad de pantalones que desea comprar: ";
+  cin>>pantalones;
+  cout<<"ingrese la cantidad de zapatos que desea comprar: ";
+  cin>>zapatos;
+
+
+ // funcion 1
+   subtotalcamisa = camisas * precioCamisa;
+   subtotalpantalon = pantalones * precioPantalon;
+   subtotalzapato = zapatos * precioZapato;
+
+   camisadescuento = subtotalcamisa * descuentoCamisa;
+   pantalondescuento = subtotalpantalon * descuentoPantalon;
+    zapatodescuento = subtotalzapato * descuentoZapato;
+
+    // funcion 2
+    if(camisas + zapatos + pantalones > 3){
+        totalAntesDescuentoAdicional = (subtotalcamisa + subtotalpantalon + subtotalzapato);
+        totalfinal = totalantesDescuentoAdicional * descuentoAdicional;
+    }else{
+        totalantesDescuentoAdicional = (subtotalcamisa + subtotalpantalon + subtotalzapato);
+        totalfinal = totalantesDescuentoAdicional;
+    }
+
+
+
+    return 0;
+}
